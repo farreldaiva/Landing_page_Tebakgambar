@@ -1,0 +1,458 @@
+/* ==========================================
+   CSS UNTUK GAME TEBAK ANGKA
+   Tema: Biru, Putih, Abu-abu
+   ========================================== */
+
+/* 1. Global Variables & Base Setup */
+:root {
+    --primary-blue: #1e40af;       /* Biru gelap untuk teks utama & header */
+    --accent-blue: #3b82f6;        /* Biru terang untuk tombol utama & aksen */
+    --accent-blue-hover: #2563eb;  /* Biru hover */
+    --bg-light-blue: #f0f7ff;      /* Latar belakang halaman super soft blue */
+    --bg-card: #ffffff;            /* Putih untuk background card */
+    --text-main: #1e293b;          /* Abu-abu gelap (hampir hitam) untuk teks utama */
+    --text-muted: #64748b;         /* Abu-abu sedang untuk sub-keterangan */
+    --gray-light: #f8fafc;         /* Abu-abu sangat terang */
+    --gray-border: #e2e8f0;        /* Abu-abu pembatas */
+    
+    /* Warna Status */
+    --color-success: #10b981;      /* Hijau sukses */
+    --color-error: #ef4444;        /* Merah error/petunjuk salah */
+    --color-warning: #f59e0b;      /* Oranye peringatan */
+    --color-info: #0284c7;         /* Biru info pencarian */
+    
+    /* Font */
+    --font-family: 'Inter', sans-serif;
+    
+    /* Transisi & Efek */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --border-radius: 12px;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-light-blue);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 20px 10px;
+}
+
+/* 2. Container & Layout */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* 3. Header */
+.game-header {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.game-header h1 {
+    color: var(--primary-blue);
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.025em;
+}
+
+.game-header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+/* 4. Cards (Komponen Utama) */
+.card {
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--gray-border);
+    transition: var(--transition);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.card h2 {
+    color: var(--primary-blue);
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--bg-light-blue);
+    padding-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Grid layout untuk bagian konten utama */
+.game-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 768px) {
+    .game-content {
+        grid-template-columns: 1fr 1fr;
+    }
+    #leaderboard-section {
+        grid-column: span 2;
+    }
+}
+
+/* 5. Form Elements & Inputs */
+.form-group {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--gray-border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background-color: var(--gray-light);
+    color: var(--text-main);
+    transition: var(--transition);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* 6. Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    width: 100%;
+}
+
+.btn-primary {
+    background-color: var(--accent-blue);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-blue-hover);
+    transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-success {
+    background-color: var(--color-success);
+    color: #ffffff;
+}
+
+.btn-success:hover {
+    background-color: #059669;
+    transform: translateY(-1px);
+}
+
+.btn-info {
+    background-color: var(--color-info);
+    color: #ffffff;
+}
+
+.btn-info:hover {
+    background-color: #0369a1;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--gray-border);
+    color: var(--text-muted);
+}
+
+.btn-outline:hover {
+    background-color: var(--gray-light);
+    color: var(--text-main);
+}
+
+.btn-danger-outline {
+    background-color: transparent;
+    border: 1px solid var(--color-error);
+    color: var(--color-error);
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    width: auto;
+}
+
+.btn-danger-outline:hover {
+    background-color: var(--color-error);
+    color: #ffffff;
+}
+
+.btn-danger {
+    background-color: var(--color-error);
+    color: #ffffff;
+    border: 1px solid var(--color-error);
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    width: auto;
+}
+
+.btn-danger:hover {
+    background-color: #b91c1c;
+}
+
+
+/* 7. Game Area (Play Zone) styling */
+.difficulty-hint {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    font-style: italic;
+}
+
+.game-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat-box {
+    background-color: var(--gray-light);
+    border: 1px solid var(--gray-border);
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+.status-active {
+    color: var(--color-warning);
+}
+
+.status-success {
+    color: var(--color-success);
+}
+
+.guess-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Feedback Message box styling */
+.feedback-message {
+    background-color: var(--bg-light-blue);
+    border-left: 4px solid var(--accent-blue);
+    padding: 14px;
+    border-radius: 4px 8px 8px 4px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-align: center;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+/* Animasi untuk perubahan feedback status */
+.feedback-message.too-large {
+    border-left-color: var(--color-error);
+    background-color: #fef2f2;
+    color: #991b1b;
+}
+
+.feedback-message.too-small {
+    border-left-color: var(--color-warning);
+    background-color: #fffbeb;
+    color: #92400e;
+}
+
+.feedback-message.winner {
+    border-left-color: var(--color-success);
+    background-color: #ecfdf5;
+    color: #065f46;
+    animation: successPulse 1.5s infinite alternate;
+}
+
+/* State dinonaktifkan untuk area permainan sebelum mulai */
+.game-area.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Badge untuk tingkat kesulitan di leaderboard */
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.badge-mudah {
+    background-color: #ecfdf5;
+    color: #047857;
+}
+
+.badge-sedang {
+    background-color: #fffbeb;
+    color: #b45309;
+}
+
+.badge-sulit {
+    background-color: #fef2f2;
+    color: #b91c1c;
+}
+
+/* 8. Leaderboard & Search styling */
+.search-box {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+
+.search-box input {
+    padding: 10px;
+}
+
+.search-box .btn {
+    width: auto;
+}
+
+.search-feedback {
+    background-color: #fef2f2;
+    border: 1px solid #fee2e2;
+    color: #991b1b;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.search-feedback.success {
+    background-color: #ecfdf5;
+    border-color: #d1fae5;
+    color: #065f46;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--gray-border);
+}
+
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.leaderboard-table th {
+    background-color: var(--gray-light);
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--gray-border);
+}
+
+.leaderboard-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--gray-border);
+    color: var(--text-main);
+}
+
+.leaderboard-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.leaderboard-table tr:hover {
+    background-color: var(--bg-light-blue);
+}
+
+.leaderboard-table tr.highlight {
+    background-color: #fef9c3; /* Efek highlight warna kuning jika ditemukan melalui search */
+}
+
+/* Penyelarasan tombol hapus leaderboard */
+.leaderboard-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* 9. Footer */
+.game-footer {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--gray-border);
+    margin-top: 20px;
+}
+
+/* 10. Keyframe Animations */
+@keyframes successPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+    }
+    100% {
+        box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+    }
+}

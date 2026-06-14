@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Tebak Angka - Algoritma & Pemrograman</title>
+    <!-- Import Google Font Inter untuk tampilan modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Hubungkan dengan CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Bagian Judul Game -->
+        <header class="game-header">
+            <h1>🎯 Game Tebak Angka Plus</h1>
+            <p>Uji instingmu, raih skor tertinggi, dan puncaki leaderboard!</p>
+        </header>
+
+        <main class="game-content">
+            <!-- 1. Card Form Pemain -->
+            <section class="card" id="player-section">
+                <h2>👤 Identitas Pemain</h2>
+                <form id="setup-form" onsubmit="event.preventDefault(); startNewGame();">
+                    <div class="form-group">
+                        <label for="player-name">Nama Pemain</label>
+                        <input type="text" id="player-name" placeholder="Masukkan nama Anda..." required autocomplete="off">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="difficulty">Tingkat Kesulitan</label>
+                        <select id="difficulty">
+                            <option value="easy">Mudah (1 - 50)</option>
+                            <option value="medium">Sedang (1 - 100)</option>
+                            <option value="hard">Sulit (1 - 200)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="btn-start" class="btn btn-primary">🎮 Mulai Game</button>
+                </form>
+            </section>
+
+            <!-- 2. Card Area Permainan -->
+            <section class="card game-area disabled" id="game-section">
+                <h2>🎮 Tebak Angkanya!</h2>
+                <p class="difficulty-hint" id="diff-hint">Pilih tingkat kesulitan dan mulai game.</p>
+                
+                <div class="game-stats">
+                    <div class="stat-box">
+                        <span class="stat-label">Percobaan</span>
+                        <span class="stat-value" id="attempts-count">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Status Game</span>
+                        <span class="stat-value status-active" id="game-status">Menunggu...</span>
+                    </div>
+                </div>
+
+                <div class="guess-form">
+                    <div class="form-group">
+                        <input type="number" id="guess-input" placeholder="Masukkan angka tebakan..." disabled autocomplete="off">
+                    </div>
+                    <button id="btn-guess" class="btn btn-success" disabled>🎲 Tebak</button>
+                </div>
+
+                <!-- Pesan Petunjuk / Feedback -->
+                <div class="feedback-message" id="feedback-msg">
+                    Silakan masukkan nama dan klik "Mulai Game" untuk bermain!
+                </div>
+            </section>
+
+            <!-- 3. Card Leaderboard -->
+            <section class="card" id="leaderboard-section">
+                <h2>🏆 Leaderboard</h2>
+                
+                <!-- Kotak Pencarian Pemain (Sequential Search) -->
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Cari nama pemain..." autocomplete="off">
+                    <button id="btn-search" class="btn btn-info">🔍 Cari</button>
+                    <button id="btn-reset-search" class="btn btn-outline" style="display: none;">❌ Reset Cari</button>
+                </div>
+                
+                <!-- Feedback Pencarian -->
+                <div class="search-feedback" id="search-feedback" style="display: none;"></div>
+
+                <!-- Tabel Skor -->
+                <div class="table-responsive">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>Kesulitan</th>
+                                <th>Percobaan</th>
+                                <th>Skor</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <!-- Data leaderboard akan dimasukkan melalui JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="leaderboard-actions">
+                    <button id="btn-clear-scores" class="btn btn-danger-outline">🗑️ Hapus Semua Data</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="game-footer">
+            <p>&copy; 2026 Tugas Algoritma & Pemrograman Semester 2</p>
+        </footer>
+    </div>
+
+    <!-- Hubungkan dengan JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
